@@ -1,0 +1,75 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      target: production
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:13090}
+    ports:
+      - '18080:80'
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+      target: production
+    ports:
+      - '13090:3000'
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: ${DATABASE_URL:-postgresql://direito_ai:direito_ai@postgres:5432/direito_ai}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379}
+      AI_SERVICE_URL: ${AI_SERVICE_URL:-http://ai:3001}
+    depends_on:
+      - postgres
+      - redis
+      - ai
+    restart: unless-stopped
+
+  ai:
+    build:
+      context: .
+      dockerfile: apps/ai/Dockerfile
+      target: production
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379}
+      QDRANT_URL: ${QDRANT_URL:-http://qdrant:6333}
+      LLM_PROVIDER: ${LLM_PROVIDER:-pending}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    depends_on:
+      - redis
+      - qdrant
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-direito_ai}
+      POSTGRES_USER: ${POSTGRES_USER:-direito_ai}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-direito_ai}
+    volumes:
+      - postgres_prod_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  redis:
+    image: redis:7
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_prod_data:/data
+    restart: unless-stopped
+
+  qdrant:
+    image: qdrant/qdrant
+    volumes:
+      - qdrant_prod_data:/qdrant/storage
+    restart: unless-stopped
+
+volumes:
+  postgres_prod_data:
+  redis_prod_data:
+  qdrant_prod_data:

@@ -15,4 +15,25 @@
 
 body {
   margin: 0;
+  background: #ffffff;
+  color: #071331;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+textarea,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: #d7e4ff;
+  color: #071331;
 }

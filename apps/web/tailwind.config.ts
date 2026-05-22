@@ -5,11 +5,15 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: '#17211f',
-        moss: '#48665f',
-        paper: '#f7f5ef',
-        copper: '#a5633f',
-        mint: '#d9e7df',
+        'gov-blue': '#1351d8',
+        'gov-green': '#168821',
+        'gov-yellow': '#ffcd07',
+        'azul-50': '#f3f7ff',
+        'azul-100': '#d7e4ff',
+        'azul-200': '#b9cdf8',
+        'azul-700': '#52607a',
+        'azul-800': '#173f9f',
+        'azul-950': '#071331',
       },
       fontFamily: {
         sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],

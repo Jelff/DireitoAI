@@ -3,6 +3,7 @@ dist
 coverage
 reports
 .env
+.env.example
 .env.*
 !.env.example
 .DS_Store
