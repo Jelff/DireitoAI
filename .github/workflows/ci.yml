@@ -1,0 +1,99 @@
+name: Pipeline de CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    branches: [main, develop, master]
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+
+env:
+  NODE_VERSION: '24'
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  quality-checks:
+    name: Verificacoes de Qualidade
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Validacao do TypeScript
+        run: |
+          npm run type-check:quick
+          npm run type-check:full
+          npm run type-check:strict
+
+      - name: Validacao do ESLint
+        run: npm run lint:check
+
+      - name: Verificacao de formatacao com Prettier
+        run: npm run format:check
+
+      - name: Deteccao de code smells
+        run: |
+          npx jscpd --min-lines 5 --min-tokens 50 --reporters console,json --output ./reports apps packages
+
+          if [ -f "./reports/jscpd-report.json" ]; then
+            node -e "
+              const fs = require('fs');
+              const report = JSON.parse(fs.readFileSync('./reports/jscpd-report.json', 'utf8'));
+              console.log('Duplicate code percentage:', report.statistics.total.percentage.toFixed(2) + '%');
+
+              if (report.statistics.total.percentage > 10) {
+                console.log('ERROR: Duplicate code percentage exceeds threshold');
+                process.exit(1);
+              }
+            "
+          fi
+
+  build:
+    name: Build da Aplicacao
+    runs-on: ubuntu-latest
+    needs: quality-checks
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Gerar build da aplicacao
+        run: npm run build
+
+  pipeline-status:
+    name: Status do Pipeline
+    runs-on: ubuntu-latest
+    needs: [quality-checks, build]
+    if: always()
+
+    steps:
+      - name: Verificar resultados do pipeline
+        run: |
+          echo "Quality Checks: ${{ needs.quality-checks.result }}"
+          echo "Build: ${{ needs.build.result }}"
+
+          if [[ "${{ needs.quality-checks.result }}" != "success" || "${{ needs.build.result }}" != "success" ]]; then
+            echo "Pipeline failed"
+            exit 1
+          fi
+
+          echo "Pipeline completed successfully"

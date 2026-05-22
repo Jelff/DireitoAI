@@ -1,0 +1,13 @@
+{
+  "name": "@direito-ai/types",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "lint:check": "eslint . --max-warnings=0",
+    "type-check": "tsc --noEmit -p tsconfig.json"
+  }
+}
