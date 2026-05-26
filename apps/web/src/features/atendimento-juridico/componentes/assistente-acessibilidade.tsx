@@ -1,13 +1,15 @@
-import { IconeMaoLibras } from './icones';
+import { AccessibilityToolbar } from '../../../shared/accessibility';
 
 export function AssistenteAcessibilidade() {
   return (
-    <button
-      aria-label="Abrir assistente de acessibilidade"
-      className="fixed bottom-[142px] right-9 z-20 grid h-14 w-14 place-items-center rounded-xl bg-gov-blue text-white shadow-[0_14px_32px_rgba(19,81,216,0.28)] transition hover:bg-azul-800"
-      type="button"
+    <div
+      className="hidden lg:block"
+      data-accessibility-toolbar-container
     >
-      <IconeMaoLibras className="h-8 w-8" />
-    </button>
+      <AccessibilityToolbar
+        className="right-9 rounded-xl bg-white/80 p-1 shadow-[0_14px_32px_rgba(19,81,216,0.14)] backdrop-blur"
+        orientation="column"
+      />
+    </div>
   );
 }

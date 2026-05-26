@@ -10,6 +10,41 @@ export function IconeMais({ className }: IconeProps) {
   );
 }
 
+export function IconeMenu({ className }: IconeProps) {
+  return (
+    <svg aria-hidden="true" className={className} fill="none" viewBox="0 0 24 24">
+      <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeLinecap="round" strokeWidth="2" />
+    </svg>
+  );
+}
+
+export function IconeFechar({ className }: IconeProps) {
+  return (
+    <svg aria-hidden="true" className={className} fill="none" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" strokeLinecap="round" strokeWidth="2" />
+    </svg>
+  );
+}
+
+export function IconeSetaExterna({ className }: IconeProps) {
+  return (
+    <svg aria-hidden="true" className={className} fill="none" viewBox="0 0 24 24">
+      <path d="M8 6h10v10M18 6 7 17" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" />
+    </svg>
+  );
+}
+
+export function IconeBalanca({ className }: IconeProps) {
+  return (
+    <svg aria-hidden="true" className={className} fill="none" viewBox="0 0 64 64">
+      <path d="M32 14v34M22 48h20M26 54h12" stroke="#0b55d9" strokeLinecap="round" strokeWidth="4" />
+      <path d="M18 21h28M32 14c0 4.2-6.8 4.2-6.8 0s6.8-4.2 6.8 0Z" fill="#0b55d9" />
+      <path d="m18 21-9 19h18L18 21Zm28 0-9 19h18l-9-19Z" stroke="#0b55d9" strokeLinejoin="round" strokeWidth="3" />
+      <path d="M25 48h14" stroke="#168821" strokeLinecap="round" strokeWidth="4" />
+    </svg>
+  );
+}
+
 export function IconeMensagem({ className }: IconeProps) {
   return (
     <svg aria-hidden="true" className={className} fill="none" viewBox="0 0 24 24">

@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 :root {
+  --a11y-zoom: 1;
   font-family:
     Inter,
     ui-sans-serif,
@@ -11,6 +12,10 @@
     BlinkMacSystemFont,
     'Segoe UI',
     sans-serif;
+}
+
+html {
+  font-size: calc(16px * var(--a11y-zoom));
 }
 
 body {
@@ -33,7 +38,223 @@ button {
   cursor: pointer;
 }
 
+button:disabled,
+[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+
+:where(
+  button,
+  a[href],
+  input:not([type='hidden']),
+  select,
+  summary,
+  textarea,
+  [role='button'],
+  [tabindex]:not([tabindex='-1'])
+):focus-visible {
+  outline: 3px solid #0b55d9;
+  outline-offset: 2px;
+}
+
 ::selection {
   background: #d7e4ff;
   color: #071331;
+}
+
+html.a11y-underline-text
+  body
+  :is(
+    a,
+    button,
+    label,
+    p,
+    span,
+    small,
+    strong,
+    em,
+    li,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    [role='button']
+  ):not([data-accessibility-control]):not([data-accessibility-toolbar] *) {
+  text-decoration: underline !important;
+  text-underline-offset: 0.2em;
+}
+
+html.a11y-high-contrast body,
+html.a11y-high-contrast #root {
+  background-color: #000 !important;
+  color: #fff !important;
+}
+
+html.a11y-high-contrast
+  body
+  :is(header, main, section, article, aside, nav, form, footer, div):not(
+    [data-accessibility-toolbar]
+  ):not([data-accessibility-toolbar] *):not([vw]):not([vw] *):not(
+    [data-vlibras-host]
+  ) {
+  background-color: #000 !important;
+  border-color: #fff !important;
+  color: #fff !important;
+}
+
+html.a11y-high-contrast
+  body
+  :is(h1, h2, h3, h4, h5, h6, p, span, label, li, strong, small, a):not(
+    [data-accessibility-toolbar] *
+  ) {
+  color: #fff !important;
+}
+
+html.a11y-high-contrast
+  body
+  :is(button, input, textarea, select):not([data-accessibility-control]) {
+  background-color: #000 !important;
+  border-color: #fff !important;
+  color: #fff !important;
+}
+
+html.a11y-high-contrast body textarea::placeholder,
+html.a11y-high-contrast body input::placeholder {
+  color: #fff !important;
+  opacity: 1;
+}
+
+html.a11y-high-contrast
+  body
+  :where(
+    button,
+    a[href],
+    input:not([type='hidden']),
+    select,
+    summary,
+    textarea,
+    [role='button'],
+    [tabindex]:not([tabindex='-1'])
+  ):focus-visible {
+  outline-color: #ffff00;
+}
+
+html.a11y-high-contrast [data-accessibility-toolbar] {
+  background-color: #000 !important;
+}
+
+html.a11y-high-contrast [data-accessibility-toolbar] button {
+  background-color: #000 !important;
+  border-color: #fff !important;
+  color: #fff !important;
+}
+
+html.a11y-high-contrast
+  [data-accessibility-toolbar]
+  button[aria-pressed='true'] {
+  background-color: #0b55d9 !important;
+  border-color: #66a3ff !important;
+}
+
+@media (max-width: 1023px) {
+  [data-accessibility-toolbar] [data-accessibility-zoom-group] {
+    flex-direction: row;
+  }
+
+  [vw].enabled [vw-plugin-wrapper],
+  [vw].enabled [vw-plugin-wrapper] .vw-plugin-top-wrapper {
+    bottom: auto !important;
+    top: 0 !important;
+    transform: none !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  [data-accessibility-toolbar] {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 40;
+  }
+}
+
+[data-vlibras-toolbar-slot] [vw-access-button] {
+  appearance: none !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0.5rem !important;
+  box-shadow: none !important;
+  display: flex !important;
+  height: 42px !important;
+  left: 0 !important;
+  margin: 0 !important;
+  opacity: 1 !important;
+  overflow: visible !important;
+  outline: 0 !important;
+  position: relative !important;
+  top: 0 !important;
+  transform: none !important;
+  visibility: visible !important;
+  width: 42px !important;
+  z-index: 41 !important;
+}
+
+[data-vlibras-toolbar-slot] [vw-access-button]:hover {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  filter: none !important;
+  outline: 0 !important;
+}
+
+[vw-access-button]:focus-visible,
+[data-vlibras-toolbar-slot] [vw-access-button]:focus-visible {
+  outline: 3px solid #0b55d9 !important;
+  outline-offset: 2px !important;
+}
+
+html.a11y-high-contrast [vw-access-button]:focus-visible,
+html.a11y-high-contrast
+  [data-vlibras-toolbar-slot]
+  [vw-access-button]:focus-visible {
+  outline-color: #ffff00 !important;
+}
+
+[data-vlibras-toolbar-slot] [vw-access-button]::before,
+[data-vlibras-toolbar-slot] [vw-access-button]::after,
+[data-vlibras-toolbar-slot] [vw-access-button] .vp-access-button,
+[data-vlibras-toolbar-slot] [vw-access-button] .vp-access-button::before,
+[data-vlibras-toolbar-slot] [vw-access-button] .vp-access-button::after {
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+  outline: 0 !important;
+}
+
+[data-vlibras-toolbar-slot] [vw-access-button]:hover::before,
+[data-vlibras-toolbar-slot] [vw-access-button]:hover::after,
+[data-vlibras-toolbar-slot] [vw-access-button]:hover .vp-access-button,
+[data-vlibras-toolbar-slot]
+  [vw-access-button]:hover
+  .vp-access-button::before,
+[data-vlibras-toolbar-slot]
+  [vw-access-button]:hover
+  .vp-access-button::after,
+[data-vlibras-toolbar-slot] [vw-access-button]:hover img {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  filter: none !important;
+  outline: 0 !important;
+}
+
+[data-vlibras-toolbar-slot] [vw-access-button] img {
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+  outline: 0 !important;
 }

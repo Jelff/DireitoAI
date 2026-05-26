@@ -1,24 +1,39 @@
-import { IconeAjuda, IconeEstrela, IconeUsuario } from './icones';
+import { IconButton } from '../../../shared/ui';
+import { IconeAjuda, IconeMenu, IconeUsuario } from './icones';
 
-export function BarraSuperior() {
+type BarraSuperiorProps = {
+  aoAbrirMenu: () => void;
+};
+
+export function BarraSuperior({ aoAbrirMenu }: BarraSuperiorProps) {
   return (
-    <header className="flex h-[92px] items-center justify-between border-b border-slate-200 bg-white px-6 md:px-10">
-      <h1 className="text-2xl font-semibold text-azul-950">Direito AI</h1>
-
-      <div className="flex items-center gap-4 md:gap-7">
-        <button
-          className="hidden h-12 items-center gap-3 rounded-lg border border-blue-400 px-5 text-base font-semibold text-gov-blue transition hover:bg-azul-50 sm:flex"
-          type="button"
+    <header className="flex h-[72px] items-center justify-between border-b border-border-soft bg-white px-4 sm:px-6 md:px-10 lg:h-[92px]">
+      <div className="flex items-center gap-3">
+        <IconButton
+          ariaLabel="Abrir menu lateral"
+          className="h-11 w-11 lg:hidden"
+          onClick={aoAbrirMenu}
         >
-          <IconeEstrela className="h-6 w-6" />
-          Plano Premium
-        </button>
-        <button aria-label="Ajuda" className="text-azul-800 transition hover:text-gov-blue" type="button">
-          <IconeAjuda className="h-8 w-8" />
-        </button>
-        <button aria-label="Perfil" className="text-azul-800 transition hover:text-gov-blue" type="button">
-          <IconeUsuario className="h-8 w-8" />
-        </button>
+          <IconeMenu className="h-6 w-6" />
+        </IconButton>
+        <h1 className="text-xl font-semibold text-text-primary lg:text-2xl">
+          Direito AI
+        </h1>
+      </div>
+
+      <div className="flex items-center gap-3 md:gap-6">
+        <IconButton
+          ariaLabel="Ajuda"
+          className="h-11 w-11 text-text-secondary"
+        >
+          <IconeAjuda className="h-7 w-7" />
+        </IconButton>
+        <IconButton
+          ariaLabel="Perfil"
+          className="h-11 w-11 text-text-secondary"
+        >
+          <IconeUsuario className="h-7 w-7" />
+        </IconButton>
       </div>
     </header>
   );

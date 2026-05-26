@@ -1,7 +1,18 @@
 import { conversasRecentes } from '../dados-atendimento';
 import type { ConversaRecente } from '../tipos';
-import { IconeEscudo, IconeMensagem, IconeMais } from './icones';
+import {
+  IconeEscudo,
+  IconeFechar,
+  IconeMensagem,
+  IconeMais,
+  IconeSetaExterna,
+} from './icones';
 import { LogoGovBr } from './logo-gov-br';
+
+type BarraLateralProps = {
+  abertaMobile: boolean;
+  aoFechar: () => void;
+};
 
 function ItemConversa({ conversa }: { conversa: ConversaRecente }) {
   return (
@@ -19,77 +30,114 @@ function ItemConversa({ conversa }: { conversa: ConversaRecente }) {
   );
 }
 
-export function BarraLateral() {
+export function BarraLateral({ abertaMobile, aoFechar }: BarraLateralProps) {
   return (
-    <aside className="hidden h-screen w-[396px] shrink-0 border-r border-slate-200 bg-white lg:flex lg:flex-col">
-      <div className="flex min-h-0 flex-1 flex-col px-9 py-8">
-        <div className="flex items-center gap-4">
-          <LogoGovBr />
-          <strong className="text-xl text-azul-950">Direito AI</strong>
-          <span className="rounded-md border border-emerald-200 bg-emerald-50 px-2 py-1 text-sm font-bold text-emerald-700">
-            BETA
-          </span>
-        </div>
+    <>
+      <button
+        aria-label="Fechar menu lateral"
+        className={`fixed inset-0 z-30 bg-text-primary/35 transition-opacity lg:hidden ${
+          abertaMobile ? 'opacity-100' : 'pointer-events-none opacity-0'
+        }`}
+        onClick={aoFechar}
+        type="button"
+      />
 
-        <button
-          className="mt-11 flex h-12 w-full items-center justify-center gap-3 rounded-lg bg-gov-blue text-base font-semibold text-white shadow-[0_10px_24px_rgba(19,81,216,0.22)] transition hover:bg-azul-800"
-          type="button"
-        >
-          <IconeMais className="h-6 w-6" />
-          Nova conversa
-        </button>
+      <aside
+        className={`fixed inset-y-0 left-0 z-40 flex w-[min(88vw,396px)] shrink-0 flex-col border-r border-border-soft bg-white transition-transform duration-200 lg:static lg:z-auto lg:h-screen lg:translate-x-0 ${
+          abertaMobile ? 'translate-x-0' : '-translate-x-full'
+        }`}
+      >
+        <div className="flex min-h-0 flex-1 flex-col px-6 py-6 sm:px-8 lg:px-9 lg:py-8">
+          <div className="flex items-center gap-4">
+            <LogoGovBr />
+            <strong className="text-lg font-bold text-text-primary sm:text-xl">
+              Direito AI
+            </strong>
+            <button
+              aria-label="Fechar menu lateral"
+              className="ml-auto grid h-10 w-10 place-items-center rounded-lg text-text-secondary transition hover:bg-azul-50 hover:text-action lg:hidden"
+              onClick={aoFechar}
+              type="button"
+            >
+              <IconeFechar className="h-6 w-6" />
+            </button>
+          </div>
 
-        <nav className="mt-6">
           <button
-            className="flex h-12 w-full items-center gap-4 rounded-lg bg-azul-50 px-5 text-base font-semibold text-gov-blue"
+            className="mt-9 flex h-12 w-full items-center justify-center gap-3 rounded-lg bg-action text-base font-semibold text-white shadow-[0_10px_24px_rgba(19,81,216,0.22)] transition hover:bg-action-hover lg:mt-11"
             type="button"
           >
-            <IconeMensagem className="h-6 w-6" />
-            Conversas
+            <IconeMais className="h-6 w-6" />
+            Nova conversa
           </button>
-        </nav>
 
-        <section className="mt-8 min-h-0 flex-1 overflow-y-auto pr-1">
-          <h2 className="mb-4 text-base font-bold text-azul-950">Recentes</h2>
-          <div className="grid gap-4">
-            {conversasRecentes.map((conversa) => (
-              <ItemConversa conversa={conversa} key={conversa.id} />
-            ))}
-          </div>
-        </section>
+          <nav className="mt-6">
+            <button
+              className="flex h-12 w-full items-center gap-4 rounded-lg bg-azul-50 px-5 text-base font-semibold text-action"
+              type="button"
+            >
+              <IconeMensagem className="h-6 w-6" />
+              Conversas
+            </button>
+          </nav>
 
-        <section className="mt-8 rounded-lg border border-azul-200 bg-white p-5 shadow-[0_12px_30px_rgba(15,54,120,0.04)]">
-          <div className="flex gap-4">
-            <IconeEscudo className="mt-1 h-7 w-7 shrink-0 text-gov-green" />
-            <div>
-              <h2 className="text-sm font-bold text-azul-950">Seus dados estao protegidos</h2>
-              <p className="mt-2 text-sm leading-5 text-azul-700">
-                Nao armazenamos informacoes pessoais sem seu consentimento.
-              </p>
-              <a className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-gov-blue" href="#">
-                Saiba mais
-                <span aria-hidden="true">↗</span>
-              </a>
+          <section className="mt-8 min-h-0 flex-1 overflow-y-auto pr-1">
+            <h2 className="mb-4 text-base font-bold text-text-primary">
+              Recentes
+            </h2>
+            <div className="grid gap-4">
+              {conversasRecentes.map((conversa) => (
+                <ItemConversa conversa={conversa} key={conversa.id} />
+              ))}
             </div>
-          </div>
-        </section>
-      </div>
+          </section>
 
-      <footer className="flex h-[130px] items-center gap-4 border-t border-slate-200 px-9">
-        <div className="relative grid h-14 w-14 place-items-center rounded-full bg-gov-blue text-xl font-semibold text-white">
-          AM
-          <span className="absolute bottom-1 right-0 h-4 w-4 rounded-full border-2 border-white bg-gov-green" />
+          <section className="mt-8 rounded-lg border border-azul-200 bg-white p-5 shadow-[0_12px_30px_rgba(15,54,120,0.04)]">
+            <div className="flex gap-4">
+              <IconeEscudo className="mt-1 h-7 w-7 shrink-0 text-gov-green" />
+              <div>
+                <h2 className="text-sm font-bold text-text-primary">
+                  Seus dados estão protegidos
+                </h2>
+                <p className="mt-2 text-sm leading-5 text-text-secondary">
+                  Não armazenamos informações pessoais sem seu consentimento.
+                </p>
+                <a
+                  className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-action"
+                  href="#"
+                >
+                  Saiba mais
+                  <IconeSetaExterna className="h-4 w-4" />
+                </a>
+              </div>
+            </div>
+          </section>
         </div>
-        <div className="min-w-0 flex-1">
-          <strong className="block truncate text-sm text-azul-950">Ana Martins</strong>
-          <span className="mt-1 block text-sm text-azul-700">Conta gratuita</span>
-        </div>
-        <button aria-label="Abrir menu da conta" className="text-azul-700" type="button">
-          <span aria-hidden="true" className="text-2xl leading-none">
-            ⌄
-          </span>
-        </button>
-      </footer>
-    </aside>
+
+        <footer className="flex h-[118px] items-center gap-4 border-t border-border-soft px-6 sm:px-8 lg:h-[130px] lg:px-9">
+          <div className="relative grid h-14 w-14 place-items-center rounded-full bg-action text-xl font-semibold text-white">
+            AM
+            <span className="absolute bottom-1 right-0 h-4 w-4 rounded-full border-2 border-white bg-gov-green" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <strong className="block truncate text-sm text-text-primary">
+              Ana Martins
+            </strong>
+            <span className="mt-1 block text-sm text-text-secondary">
+              Conta gratuita
+            </span>
+          </div>
+          <button
+            aria-label="Abrir menu da conta"
+            className="text-text-secondary"
+            type="button"
+          >
+            <span aria-hidden="true" className="text-2xl leading-none">
+              ˅
+            </span>
+          </button>
+        </footer>
+      </aside>
+    </>
   );
 }

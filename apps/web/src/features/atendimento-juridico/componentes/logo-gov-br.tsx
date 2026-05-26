@@ -1,6 +1,6 @@
 export function LogoGovBr() {
   return (
-    <div aria-label="gov.br" className="flex items-baseline text-[42px] font-bold leading-none tracking-[-0.08em]">
+    <div aria-label="gov.br" className="flex items-baseline text-[38px] font-extrabold leading-none tracking-normal sm:text-[42px]">
       <span className="text-gov-blue">g</span>
       <span className="text-gov-yellow">o</span>
       <span className="text-gov-green">v</span>

@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
+    "dev": "vite --configLoader runner",
+    "build": "tsc -b && vite build --configLoader runner",
     "lint:check": "eslint . --max-warnings=0",
     "type-check": "tsc --noEmit -p tsconfig.json",
     "preview": "vite preview"
