@@ -12,7 +12,7 @@ const ZOOM_LEVELS = [0.9, 1, 1.1, 1.2, 1.3] as const;
 const DEFAULT_ZOOM_INDEX = 1;
 const ACCESSIBILITY_CONTROL_SELECTOR =
   '[data-accessibility-toolbar], [data-vlibras-host], [vw]';
-const HIDDEN_FROM_READER_SELECTOR = `${ACCESSIBILITY_CONTROL_SELECTOR}, [aria-hidden='true'], script, style, noscript, svg`;
+const HIDDEN_FROM_READER_SELECTOR = `${ACCESSIBILITY_CONTROL_SELECTOR}, [aria-hidden='true'], .material-symbols-outlined, script, style, noscript, svg`;
 const ACTIONABLE_SELECTOR =
   "button, a[href], input[type='button'], input[type='submit'], input[type='reset'], [role='button'], [role='link']";
 const EDITABLE_FIELD_SELECTOR =
@@ -412,9 +412,11 @@ export function AccessibilityProvider({ children }: { children: ReactNode }) {
     const handleFocusIn = (event: FocusEvent) => {
       const target = event.target;
 
-      if (target instanceof Element) {
-        speakReadableElement(target);
+      if (!(target instanceof Element)) {
+        return;
       }
+
+      speakReadableElement(target);
     };
 
     const handleClick = (event: MouseEvent) => {
@@ -458,9 +460,12 @@ export function AccessibilityProvider({ children }: { children: ReactNode }) {
 
       if (
         !(target instanceof Element) ||
-        target.closest(ACCESSIBILITY_CONTROL_SELECTOR) ||
-        findEditableField(target)
+        target.closest(ACCESSIBILITY_CONTROL_SELECTOR)
       ) {
+        return;
+      }
+
+      if (findEditableField(target)) {
         return;
       }
 

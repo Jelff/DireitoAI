@@ -17,7 +17,7 @@ type BarraLateralProps = {
 function ItemConversa({ conversa }: { conversa: ConversaRecente }) {
   return (
     <button
-      className="group grid w-full grid-cols-[4px_1fr_auto] gap-4 rounded-md py-2 text-left transition hover:bg-azul-50"
+      className="group grid w-full grid-cols-[4px_minmax(0,1fr)_auto] gap-3 rounded-md py-2 text-left transition hover:bg-azul-50 sm:gap-4"
       type="button"
     >
       <span className={conversa.ativa ? 'mt-1 h-[50px] rounded-full bg-gov-blue' : 'mt-1 h-[50px]'} />
@@ -43,16 +43,13 @@ export function BarraLateral({ abertaMobile, aoFechar }: BarraLateralProps) {
       />
 
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-[min(88vw,396px)] shrink-0 flex-col border-r border-border-soft bg-white transition-transform duration-200 lg:static lg:z-auto lg:h-screen lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 flex w-[min(92vw,360px)] shrink-0 flex-col border-r border-border-soft bg-white transition-transform duration-200 sm:w-[min(88vw,396px)] lg:static lg:z-auto lg:self-stretch lg:translate-x-0 ${
           abertaMobile ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="flex min-h-0 flex-1 flex-col px-6 py-6 sm:px-8 lg:px-9 lg:py-8">
-          <div className="flex items-center gap-4">
+        <div className="flex min-h-0 flex-1 flex-col px-4 py-5 sm:px-8 lg:px-9 lg:py-8">
+          <div className="flex items-center gap-4 lg:justify-center">
             <LogoGovBr />
-            <strong className="text-lg font-bold text-text-primary sm:text-xl">
-              Direito AI
-            </strong>
             <button
               aria-label="Fechar menu lateral"
               className="ml-auto grid h-10 w-10 place-items-center rounded-lg text-text-secondary transition hover:bg-azul-50 hover:text-action lg:hidden"
@@ -64,7 +61,7 @@ export function BarraLateral({ abertaMobile, aoFechar }: BarraLateralProps) {
           </div>
 
           <button
-            className="mt-9 flex h-12 w-full items-center justify-center gap-3 rounded-lg bg-action text-base font-semibold text-white shadow-[0_10px_24px_rgba(19,81,216,0.22)] transition hover:bg-action-hover lg:mt-11"
+            className="mt-7 flex h-12 w-full items-center justify-center gap-3 rounded-lg bg-action text-base font-semibold text-white shadow-[0_10px_24px_rgba(19,81,216,0.22)] transition hover:bg-action-hover lg:mt-11"
             type="button"
           >
             <IconeMais className="h-6 w-6" />
@@ -81,7 +78,7 @@ export function BarraLateral({ abertaMobile, aoFechar }: BarraLateralProps) {
             </button>
           </nav>
 
-          <section className="mt-8 min-h-0 flex-1 overflow-y-auto pr-1">
+          <section className="mt-6 min-h-0 flex-1 overflow-y-auto pr-1 sm:mt-8">
             <h2 className="mb-4 text-base font-bold text-text-primary">
               Recentes
             </h2>
@@ -92,7 +89,7 @@ export function BarraLateral({ abertaMobile, aoFechar }: BarraLateralProps) {
             </div>
           </section>
 
-          <section className="mt-8 rounded-lg border border-azul-200 bg-white p-5 shadow-[0_12px_30px_rgba(15,54,120,0.04)]">
+          <section className="mt-6 rounded-lg border border-azul-200 bg-white p-4 shadow-[0_12px_30px_rgba(15,54,120,0.04)] sm:mt-8 sm:p-5">
             <div className="flex gap-4">
               <IconeEscudo className="mt-1 h-7 w-7 shrink-0 text-gov-green" />
               <div>
@@ -114,25 +111,27 @@ export function BarraLateral({ abertaMobile, aoFechar }: BarraLateralProps) {
           </section>
         </div>
 
-        <footer className="flex h-[118px] items-center gap-4 border-t border-border-soft px-6 sm:px-8 lg:h-[130px] lg:px-9">
-          <div className="relative grid h-14 w-14 place-items-center rounded-full bg-action text-xl font-semibold text-white">
-            AM
-            <span className="absolute bottom-1 right-0 h-4 w-4 rounded-full border-2 border-white bg-gov-green" />
-          </div>
-          <div className="min-w-0 flex-1">
-            <strong className="block truncate text-sm text-text-primary">
-              Ana Martins
-            </strong>
-            <span className="mt-1 block text-sm text-text-secondary">
-              Conta gratuita
-            </span>
-          </div>
+        <footer className="border-t border-border-soft bg-white px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-4 sm:px-8 lg:px-9">
           <button
-            aria-label="Abrir menu da conta"
-            className="text-text-secondary"
+            aria-label="Abrir menu da conta de Ana Martins"
+            className="flex min-h-[88px] w-full items-center gap-3 rounded-lg border border-border-soft bg-white p-3 text-left transition hover:bg-azul-50 sm:gap-4 sm:p-4"
             type="button"
           >
-            <span aria-hidden="true" className="text-2xl leading-none">
+            <span className="relative grid h-14 w-14 shrink-0 place-items-center rounded-full bg-action text-xl font-semibold text-white">
+              AM
+              <span className="absolute bottom-1 right-0 h-4 w-4 rounded-full border-2 border-white bg-gov-green" />
+            </span>
+
+            <span className="min-w-0 flex-1">
+              <strong className="block truncate text-sm text-text-primary">
+                Ana Martins
+              </strong>
+              <span className="mt-1 block text-sm text-text-secondary">
+                Conta gratuita
+              </span>
+            </span>
+
+            <span aria-hidden="true" className="text-2xl leading-none text-text-secondary">
               ˅
             </span>
           </button>

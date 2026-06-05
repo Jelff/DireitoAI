@@ -5,6 +5,7 @@ import { useAccessibility } from '../hooks/use-accessibility';
 
 type AccessibilityToolbarProps = {
   className?: string;
+  ownsVlibrasOnMobile?: boolean;
   orientation?: 'column' | 'row';
 };
 
@@ -52,10 +53,10 @@ function ToolbarButton({
       aria-disabled={disabled}
       aria-label={ariaLabel}
       aria-pressed={isActive}
-      className={`flex h-[42px] w-[42px] items-center justify-center rounded-lg border p-0 text-sm font-bold leading-none transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-action focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 ${
+      className={`flex h-[42px] w-[42px] items-center justify-center rounded-lg border p-0 text-base font-bold leading-none transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1747F5] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 ${
         isActive
-          ? 'border-action bg-action text-white'
-          : 'border-border-soft bg-white text-text-primary hover:border-action hover:text-action'
+          ? 'border-[#1747F5] bg-[#1747F5] text-white'
+          : 'border-gray-200 bg-white text-[#292929] hover:border-[#1747F5] hover:text-[#1747F5]'
       } ${groupedClassName} ${className}`}
       data-accessibility-control
       disabled={disabled}
@@ -68,35 +69,9 @@ function ToolbarButton({
   );
 }
 
-function VoiceIcon() {
-  return (
-    <svg aria-hidden="true" className="h-5 w-5" fill="none" viewBox="0 0 24 24">
-      <path
-        d="M8.5 11a3.5 3.5 0 1 1 7 0v1.5a3.5 3.5 0 1 1-7 0V11Z"
-        stroke="currentColor"
-        strokeWidth="1.8"
-      />
-      <path
-        d="M5.5 12.2c0 3.3 2.6 5.8 6.5 5.8s6.5-2.5 6.5-5.8M12 18v3"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeWidth="1.8"
-      />
-    </svg>
-  );
-}
-
-function ContrastIcon() {
-  return (
-    <svg aria-hidden="true" className="h-5 w-5" fill="none" viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="8" stroke="currentColor" strokeWidth="1.8" />
-      <path d="M12 4a8 8 0 0 1 0 16V4Z" fill="currentColor" />
-    </svg>
-  );
-}
-
 export function AccessibilityToolbar({
   className = '',
+  ownsVlibrasOnMobile = false,
   orientation = 'column',
 }: AccessibilityToolbarProps) {
   const vlibrasSlotRef = useRef<HTMLDivElement>(null);
@@ -144,6 +119,10 @@ export function AccessibilityToolbar({
     const shouldOwnVlibrasButton = () => {
       if (!isElementVisible(vlibrasSlot)) {
         return false;
+      }
+
+      if (ownsVlibrasOnMobile && mediaQuery.matches) {
+        return true;
       }
 
       return orientation === 'row' ? mediaQuery.matches : !mediaQuery.matches;
@@ -199,9 +178,7 @@ export function AccessibilityToolbar({
     };
 
     const observer = new MutationObserver(() => {
-      if (moveVlibrasButton()) {
-        observer.disconnect();
-      }
+      moveVlibrasButton();
     });
 
     moveVlibrasButton();
@@ -215,7 +192,7 @@ export function AccessibilityToolbar({
       vlibrasHostRef.current?.removeAttribute('data-vlibras-host');
       vlibrasHostRef.current = null;
     };
-  }, [orientation]);
+  }, [orientation, ownsVlibrasOnMobile]);
 
   const isRow = orientation === 'row';
 
@@ -239,7 +216,12 @@ export function AccessibilityToolbar({
             : 'Leitura em áudio indisponível neste navegador'
         }
       >
-        <VoiceIcon />
+        <span
+          aria-hidden="true"
+          className="material-symbols-outlined text-[18px]"
+        >
+          record_voice_over
+        </span>
       </ToolbarButton>
 
       <ToolbarButton
@@ -248,7 +230,12 @@ export function AccessibilityToolbar({
         onClick={toggleHighContrast}
         title="Alto contraste"
       >
-        <ContrastIcon />
+        <span
+          aria-hidden="true"
+          className="material-symbols-outlined text-[22px]"
+        >
+          contrast
+        </span>
       </ToolbarButton>
 
       <div
