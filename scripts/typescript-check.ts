@@ -1,8 +1,16 @@
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 
-import chalk from 'chalk';
-import ts from 'typescript';
+import ts from '../node_modules/typescript/lib/typescript.js';
+
+const chalk = {
+  blue: (value: string) => value,
+  gray: (value: string) => value,
+  green: (value: string) => value,
+  red: (value: string) => value,
+  yellow: (value: string) => value,
+  magenta: (value: string) => value,
+};
 
 type FormattedDiagnostic = {
   file?: string;
@@ -193,39 +201,26 @@ function main() {
   try {
     runReferencedWorkspaceChecks();
 
-    const allResults: TypeScriptCheckResult[] = [];
+    const configArgIndex = process.argv.indexOf('--config');
+    const configFile = configArgIndex >= 0 ? process.argv[configArgIndex + 1] : 'tsconfig.json';
 
-    console.log(chalk.blue('\nEtapa 1: Verificacao padrao (tsconfig.json)'));
-    const standardResult = runTypeScriptCheck('tsconfig.json');
-    allResults.push(standardResult);
-    displayResults(standardResult);
-
-    if (fs.existsSync('tsconfig.strict.json')) {
-      console.log(chalk.blue('\nEtapa 2: Verificacao rigorosa (tsconfig.strict.json)'));
-      const strictResult = runTypeScriptCheck('tsconfig.strict.json');
-      allResults.push(strictResult);
-      displayResults(strictResult);
-    } else {
-      console.log(
-        chalk.yellow('\ntsconfig.strict.json nao encontrado. Pulando verificacao rigorosa.'),
-      );
+    if (!configFile) {
+      throw new Error('Informe um arquivo de configuracao valido com --config.');
     }
+
+    const result = runTypeScriptCheck(configFile);
+    displayResults(result);
 
     console.log(chalk.blue('\n' + '='.repeat(50)));
     console.log(chalk.blue('RESUMO'));
     console.log(chalk.blue('='.repeat(50)));
 
-    const totalErrors = allResults.reduce((total, result) => total + result.errors.length, 0);
-    const totalWarnings = allResults.reduce((total, result) => total + result.warnings.length, 0);
-    const totalDeprecations = allResults.reduce(
-      (total, result) => total + result.deprecations.length,
-      0,
-    );
-    const hasCriticalIssues = allResults.some(
-      (result) => result.hasErrors || result.hasDeprecations,
-    );
+    const totalErrors = result.errors.length;
+    const totalWarnings = result.warnings.length;
+    const totalDeprecations = result.deprecations.length;
+    const hasCriticalIssues = result.hasErrors || result.hasDeprecations;
 
-    console.log(chalk.gray(`Configuracoes verificadas: ${allResults.length}`));
+    console.log(chalk.gray(`Configuracao verificada: ${result.configFile}`));
     console.log(chalk.red(`Total de erros: ${totalErrors}`));
     console.log(chalk.yellow(`Total de avisos: ${totalWarnings}`));
     console.log(chalk.magenta(`Total de codigos obsoletos: ${totalDeprecations}`));

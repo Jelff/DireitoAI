@@ -136,9 +136,9 @@ html.a11y-high-contrast
   body
   :is(header, main, section, article, aside, nav, form, footer, div):not(
     [data-accessibility-toolbar]
-  ):not([data-accessibility-toolbar] *):not([vw]):not([vw] *):not(
-    [data-vlibras-host]
-  ):not(.fixed.inset-0):not(.fixed[class*='inset-0']) {
+  ):not([data-accessibility-toolbar] *):not([vw]):not([vw] *):not([data-vlibras-host]):not(
+    .fixed.inset-0
+  ):not(.fixed[class*='inset-0']) {
   background: #000 !important;
   background-color: #000 !important;
   background-image: none !important;
@@ -157,9 +157,9 @@ html.a11y-high-contrast
     [class*='bg-azul-100'],
     [class*='bg-gray-50'],
     [class*='bg-gray-100']
-  ):not([data-accessibility-toolbar]):not([data-accessibility-toolbar] *):not(
-    [vw]
-  ):not([vw] *):not([data-vlibras-host]) {
+  ):not([data-accessibility-toolbar]):not([data-accessibility-toolbar] *):not([vw]):not([vw] *):not(
+    [data-vlibras-host]
+  ) {
   background: #000 !important;
   background-color: #000 !important;
   background-image: none !important;
@@ -243,9 +243,7 @@ html.a11y-high-contrast body button:not([data-accessibility-control]) {
   color: #fff !important;
 }
 
-html.a11y-high-contrast
-  body
-  button.a11y-pagination-active:not([data-accessibility-control]) {
+html.a11y-high-contrast body button.a11y-pagination-active:not([data-accessibility-control]) {
   color: #000 !important;
 }
 
@@ -276,9 +274,7 @@ html.a11y-high-contrast [data-accessibility-toolbar] button {
   color: #fff !important;
 }
 
-html.a11y-high-contrast
-  [data-accessibility-toolbar]
-  button[aria-pressed='true'] {
+html.a11y-high-contrast [data-accessibility-toolbar] button[aria-pressed='true'] {
   background-color: #1747f5 !important;
   border-color: #66a3ff !important;
 }
@@ -374,9 +370,7 @@ html.a11y-high-contrast
 }
 
 html.a11y-high-contrast [vw-access-button]:focus-visible,
-html.a11y-high-contrast
-  [data-vlibras-toolbar-slot]
-  [vw-access-button]:focus-visible {
+html.a11y-high-contrast [data-vlibras-toolbar-slot] [vw-access-button]:focus-visible {
   outline-color: #ffff00 !important;
 }
 
@@ -395,12 +389,8 @@ html.a11y-high-contrast
 [data-vlibras-toolbar-slot] [vw-access-button]:hover::before,
 [data-vlibras-toolbar-slot] [vw-access-button]:hover::after,
 [data-vlibras-toolbar-slot] [vw-access-button]:hover .vp-access-button,
-[data-vlibras-toolbar-slot]
-  [vw-access-button]:hover
-  .vp-access-button::before,
-[data-vlibras-toolbar-slot]
-  [vw-access-button]:hover
-  .vp-access-button::after,
+[data-vlibras-toolbar-slot] [vw-access-button]:hover .vp-access-button::before,
+[data-vlibras-toolbar-slot] [vw-access-button]:hover .vp-access-button::after,
 [data-vlibras-toolbar-slot] [vw-access-button]:hover img {
   background-color: transparent !important;
   border-color: transparent !important;
@@ -444,9 +434,7 @@ html.a11y-high-contrast
 }
 
 [data-vlibras-toolbar-slot] [vw-access-button]:hover :is(.vp-pop-up, .pop-up),
-[data-vlibras-toolbar-slot]
-  [vw-access-button]:focus-visible
-  :is(.vp-pop-up, .pop-up) {
+[data-vlibras-toolbar-slot] [vw-access-button]:focus-visible :is(.vp-pop-up, .pop-up) {
   opacity: 1 !important;
   transform: translateY(-50%) translateX(0) !important;
   transition:

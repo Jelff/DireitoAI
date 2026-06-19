@@ -10,8 +10,7 @@ import type {
 const STORAGE_KEY = 'direito-ai-accessibility-preferences';
 const ZOOM_LEVELS = [0.9, 1, 1.1, 1.2, 1.3] as const;
 const DEFAULT_ZOOM_INDEX = 1;
-const ACCESSIBILITY_CONTROL_SELECTOR =
-  '[data-accessibility-toolbar], [data-vlibras-host], [vw]';
+const ACCESSIBILITY_CONTROL_SELECTOR = '[data-accessibility-toolbar], [data-vlibras-host], [vw]';
 const HIDDEN_FROM_READER_SELECTOR = `${ACCESSIBILITY_CONTROL_SELECTOR}, [aria-hidden='true'], .material-symbols-outlined, script, style, noscript, svg`;
 const ACTIONABLE_SELECTOR =
   "button, a[href], input[type='button'], input[type='submit'], input[type='reset'], [role='button'], [role='link']";
@@ -37,9 +36,7 @@ const readStoredPreferences = (): AccessibilityPreferences => {
       return defaultPreferences();
     }
 
-    const parsedValue = JSON.parse(
-      storedValue,
-    ) as Partial<AccessibilityPreferences>;
+    const parsedValue = JSON.parse(storedValue) as Partial<AccessibilityPreferences>;
     const zoomIndex =
       typeof parsedValue.zoomIndex === 'number' &&
       parsedValue.zoomIndex >= 0 &&
@@ -74,11 +71,7 @@ const isElementVisible = (element: Element): boolean => {
 
   const styles = window.getComputedStyle(element);
 
-  return (
-    styles.display !== 'none' &&
-    styles.visibility !== 'hidden' &&
-    styles.opacity !== '0'
-  );
+  return styles.display !== 'none' && styles.visibility !== 'hidden' && styles.opacity !== '0';
 };
 
 const speakText = (
@@ -161,17 +154,11 @@ const getControlTypeText = (element: Element): string => {
     return 'lista de seleção';
   }
 
-  if (
-    element instanceof HTMLButtonElement ||
-    element.getAttribute('role') === 'button'
-  ) {
+  if (element instanceof HTMLButtonElement || element.getAttribute('role') === 'button') {
     return 'botão';
   }
 
-  if (
-    element instanceof HTMLAnchorElement ||
-    element.getAttribute('role') === 'link'
-  ) {
+  if (element instanceof HTMLAnchorElement || element.getAttribute('role') === 'link') {
     return 'link';
   }
 
@@ -262,10 +249,7 @@ const getElementAccessibleText = (element: Element): string => {
     return normalizeReadableText(element.alt);
   }
 
-  if (
-    element instanceof HTMLInputElement ||
-    element instanceof HTMLTextAreaElement
-  ) {
+  if (element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement) {
     return (
       getAssociatedLabelText(element) ||
       normalizeReadableText(element.placeholder) ||
@@ -274,16 +258,10 @@ const getElementAccessibleText = (element: Element): string => {
   }
 
   if (element instanceof HTMLSelectElement) {
-    return (
-      getAssociatedLabelText(element) ||
-      normalizeReadableText(element.getAttribute('title'))
-    );
+    return getAssociatedLabelText(element) || normalizeReadableText(element.getAttribute('title'));
   }
 
-  return (
-    getVisibleTextContent(element) ||
-    normalizeReadableText(element.getAttribute('title'))
-  );
+  return getVisibleTextContent(element) || normalizeReadableText(element.getAttribute('title'));
 };
 
 const getFocusedElementText = (element: Element): string => {
@@ -301,16 +279,9 @@ const getFocusedElementText = (element: Element): string => {
         ? 'obrigatório'
         : ''
       : '';
-  const invalidText =
-    element.getAttribute('aria-invalid') === 'true' ? 'inválido' : '';
+  const invalidText = element.getAttribute('aria-invalid') === 'true' ? 'inválido' : '';
 
-  return [
-    accessibleText,
-    controlTypeText,
-    requiredText,
-    invalidText,
-    describedByText,
-  ]
+  return [accessibleText, controlTypeText, requiredText, invalidText, describedByText]
     .filter(Boolean)
     .join('. ');
 };
@@ -345,10 +316,7 @@ const findActionableElement = (element: Element): Element | null => {
 const findEditableField = (element: Element): Element | null => {
   const editableField = element.closest(EDITABLE_FIELD_SELECTOR);
 
-  if (
-    editableField instanceof Element &&
-    !editableField.closest(ACCESSIBILITY_CONTROL_SELECTOR)
-  ) {
+  if (editableField instanceof Element && !editableField.closest(ACCESSIBILITY_CONTROL_SELECTOR)) {
     return editableField;
   }
 
@@ -363,17 +331,15 @@ const stopActivation = (event: Event): void => {
 
 export function AccessibilityProvider({ children }: { children: ReactNode }) {
   const [preferences, setPreferences] = useState(readStoredPreferences);
-  const [isSpeechSupported, setIsSpeechSupported] = useState(false);
+  const [isSpeechSupported] = useState(
+    () => typeof window !== 'undefined' && 'speechSynthesis' in window,
+  );
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
   const lastSpokenElementRef = useRef<{
     element: Element;
     timestamp: number;
   } | null>(null);
   const isReading = preferences.readingEnabled && isSpeechSupported;
-
-  useEffect(() => {
-    setIsSpeechSupported('speechSynthesis' in window);
-  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -422,17 +388,12 @@ export function AccessibilityProvider({ children }: { children: ReactNode }) {
     const handleClick = (event: MouseEvent) => {
       const target = event.target;
 
-      if (
-        !(target instanceof Element) ||
-        target.closest(ACCESSIBILITY_CONTROL_SELECTOR)
-      ) {
+      if (!(target instanceof Element) || target.closest(ACCESSIBILITY_CONTROL_SELECTOR)) {
         return;
       }
 
       const editableField = findEditableField(target);
-      const actionableElement = editableField
-        ? null
-        : findActionableElement(target);
+      const actionableElement = editableField ? null : findActionableElement(target);
       const readableElement = actionableElement ?? findReadableElement(target);
 
       if (readableElement) {
@@ -458,10 +419,7 @@ export function AccessibilityProvider({ children }: { children: ReactNode }) {
 
       const target = event.target;
 
-      if (
-        !(target instanceof Element) ||
-        target.closest(ACCESSIBILITY_CONTROL_SELECTOR)
-      ) {
+      if (!(target instanceof Element) || target.closest(ACCESSIBILITY_CONTROL_SELECTOR)) {
         return;
       }
 
@@ -507,10 +465,7 @@ export function AccessibilityProvider({ children }: { children: ReactNode }) {
   const increaseZoom = useCallback(() => {
     setPreferences((currentPreferences) => ({
       ...currentPreferences,
-      zoomIndex: Math.min(
-        currentPreferences.zoomIndex + 1,
-        ZOOM_LEVELS.length - 1,
-      ),
+      zoomIndex: Math.min(currentPreferences.zoomIndex + 1, ZOOM_LEVELS.length - 1),
     }));
   }, []);
 
@@ -542,9 +497,7 @@ export function AccessibilityProvider({ children }: { children: ReactNode }) {
 
     const focusedElement = document.activeElement;
     const focusedText =
-      focusedElement instanceof Element
-        ? getFocusedElementText(focusedElement)
-        : '';
+      focusedElement instanceof Element ? getFocusedElementText(focusedElement) : '';
 
     speakText(
       focusedText ||
@@ -578,9 +531,5 @@ export function AccessibilityProvider({ children }: { children: ReactNode }) {
     ],
   );
 
-  return (
-    <AccessibilityContext.Provider value={value}>
-      {children}
-    </AccessibilityContext.Provider>
-  );
+  return <AccessibilityContext.Provider value={value}>{children}</AccessibilityContext.Provider>;
 }

@@ -1,12 +1,6 @@
 import { conversasRecentes } from '../dados-atendimento';
 import type { ConversaRecente } from '../tipos';
-import {
-  IconeEscudo,
-  IconeFechar,
-  IconeMensagem,
-  IconeMais,
-  IconeSetaExterna,
-} from './icones';
+import { IconeEscudo, IconeFechar, IconeMensagem, IconeMais, IconeSetaExterna } from './icones';
 import { LogoGovBr } from './logo-gov-br';
 
 type BarraLateralProps = {
@@ -20,9 +14,13 @@ function ItemConversa({ conversa }: { conversa: ConversaRecente }) {
       className="group grid w-full grid-cols-[4px_minmax(0,1fr)_auto] gap-3 rounded-md py-2 text-left transition hover:bg-azul-50 sm:gap-4"
       type="button"
     >
-      <span className={conversa.ativa ? 'mt-1 h-[50px] rounded-full bg-gov-blue' : 'mt-1 h-[50px]'} />
+      <span
+        className={conversa.ativa ? 'mt-1 h-[50px] rounded-full bg-gov-blue' : 'mt-1 h-[50px]'}
+      />
       <span className="min-w-0">
-        <span className="block truncate text-[15px] font-semibold text-azul-950">{conversa.titulo}</span>
+        <span className="block truncate text-[15px] font-semibold text-azul-950">
+          {conversa.titulo}
+        </span>
         <span className="mt-2 block truncate text-[13px] text-azul-700">{conversa.resumo}</span>
       </span>
       <span className="pt-1 text-[13px] text-azul-700">{conversa.data}</span>
@@ -79,9 +77,7 @@ export function BarraLateral({ abertaMobile, aoFechar }: BarraLateralProps) {
           </nav>
 
           <section className="mt-6 min-h-0 flex-1 overflow-y-auto pr-1 sm:mt-8">
-            <h2 className="mb-4 text-base font-bold text-text-primary">
-              Recentes
-            </h2>
+            <h2 className="mb-4 text-base font-bold text-text-primary">Recentes</h2>
             <div className="grid gap-4">
               {conversasRecentes.map((conversa) => (
                 <ItemConversa conversa={conversa} key={conversa.id} />
@@ -93,9 +89,7 @@ export function BarraLateral({ abertaMobile, aoFechar }: BarraLateralProps) {
             <div className="flex gap-4">
               <IconeEscudo className="mt-1 h-7 w-7 shrink-0 text-gov-green" />
               <div>
-                <h2 className="text-sm font-bold text-text-primary">
-                  Seus dados estão protegidos
-                </h2>
+                <h2 className="text-sm font-bold text-text-primary">Seus dados estão protegidos</h2>
                 <p className="mt-2 text-sm leading-5 text-text-secondary">
                   Não armazenamos informações pessoais sem seu consentimento.
                 </p>
@@ -123,12 +117,8 @@ export function BarraLateral({ abertaMobile, aoFechar }: BarraLateralProps) {
             </span>
 
             <span className="min-w-0 flex-1">
-              <strong className="block truncate text-sm text-text-primary">
-                Ana Martins
-              </strong>
-              <span className="mt-1 block text-sm text-text-secondary">
-                Conta gratuita
-              </span>
+              <strong className="block truncate text-sm text-text-primary">Ana Martins</strong>
+              <span className="mt-1 block text-sm text-text-secondary">Conta gratuita</span>
             </span>
 
             <span aria-hidden="true" className="text-2xl leading-none text-text-secondary">

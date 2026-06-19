@@ -3,7 +3,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import chalk from 'chalk';
+const chalk = {
+  blue: (value: string) => value,
+  gray: (value: string) => value,
+  green: (value: string) => value,
+  red: (value: string) => value,
+  yellow: (value: string) => value,
+};
 
 type PipelineStep = {
   name: string;
@@ -26,12 +32,6 @@ const tscBin = path.resolve(rootDir, 'node_modules/typescript/bin/tsc');
 const npmCli = process.env.npm_execpath;
 
 const steps: PipelineStep[] = [
-  {
-    name: 'Preparar Dependencias',
-    command: 'npm install',
-    required: true,
-    description: 'Instalando e armazenando em cache as dependencias e os tipos',
-  },
   {
     name: 'Verificacao Rapida do TypeScript',
     command: 'npm run type-check:quick',
@@ -63,6 +63,18 @@ const steps: PipelineStep[] = [
     description: 'Verificando a formatacao do projeto com Prettier',
   },
   {
+    name: 'Audit de Dependencias',
+    command: 'npm run audit:check',
+    required: true,
+    description: 'Verificando vulnerabilidades conhecidas nas dependencias',
+  },
+  {
+    name: 'Deteccao de Duplicacao',
+    command: 'npm run duplicates:check',
+    required: true,
+    description: 'Detectando duplicacao excessiva de codigo',
+  },
+  {
     name: 'Build do Projeto',
     command: 'npm run build',
     required: true,
@@ -71,12 +83,6 @@ const steps: PipelineStep[] = [
 ];
 
 const quickSteps: PipelineStep[] = [
-  {
-    name: 'Preparar Dependencias',
-    command: 'npm install',
-    required: true,
-    description: 'Instalando e armazenando em cache as dependencias e os tipos',
-  },
   {
     name: 'Verificacao Rapida do TypeScript',
     command: 'npm run type-check:quick',

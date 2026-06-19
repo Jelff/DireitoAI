@@ -1,5 +1,11 @@
-import chalk from 'chalk';
-import ts from 'typescript';
+import ts from '../node_modules/typescript/lib/typescript.js';
+
+const chalk = {
+  blue: (value: string) => value,
+  gray: (value: string) => value,
+  green: (value: string) => value,
+  red: (value: string) => value,
+};
 
 function formatDiagnostic(diagnostic: ts.Diagnostic) {
   const message = ts.flattenDiagnosticMessageText(diagnostic.messageText, '\n');

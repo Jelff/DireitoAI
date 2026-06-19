@@ -14,11 +14,17 @@ export function CompositorPergunta() {
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="grid grid-cols-1 gap-2 min-[420px]:grid-cols-2 sm:flex sm:flex-wrap sm:gap-4">
-          <button className="flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border-soft px-3 text-sm font-medium text-text-primary transition hover:bg-azul-50 sm:h-12 sm:justify-start sm:gap-3 sm:px-4" type="button">
+          <button
+            className="flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border-soft px-3 text-sm font-medium text-text-primary transition hover:bg-azul-50 sm:h-12 sm:justify-start sm:gap-3 sm:px-4"
+            type="button"
+          >
             <IconeAnexo className="h-6 w-6 text-text-secondary" />
             Anexar arquivo
           </button>
-          <button className="flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border-soft px-3 text-sm font-medium text-text-primary transition hover:bg-azul-50 sm:h-12 sm:justify-start sm:gap-3 sm:px-4" type="button">
+          <button
+            className="flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border-soft px-3 text-sm font-medium text-text-primary transition hover:bg-azul-50 sm:h-12 sm:justify-start sm:gap-3 sm:px-4"
+            type="button"
+          >
             <IconeLampada className="h-6 w-6 text-gov-yellow" />
             Exemplos de perguntas
           </button>

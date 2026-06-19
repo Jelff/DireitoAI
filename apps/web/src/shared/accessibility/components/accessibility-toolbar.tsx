@@ -134,8 +134,7 @@ export function AccessibilityToolbar({
       }
 
       const host = document.querySelector<HTMLElement>('[vw].enabled, [vw]');
-      const accessButton =
-        document.querySelector<HTMLElement>('[vw-access-button]');
+      const accessButton = document.querySelector<HTMLElement>('[vw-access-button]');
 
       if (!host || !accessButton) {
         return false;
@@ -159,8 +158,7 @@ export function AccessibilityToolbar({
     };
 
     const releaseVlibrasButton = () => {
-      const accessButton =
-        vlibrasSlot.querySelector<HTMLElement>('[vw-access-button]');
+      const accessButton = vlibrasSlot.querySelector<HTMLElement>('[vw-access-button]');
       const originalParent = originalVlibrasParentRef.current;
 
       if (accessButton && originalParent) {
@@ -204,22 +202,15 @@ export function AccessibilityToolbar({
       data-accessibility-toolbar
     >
       <ToolbarButton
-        ariaLabel={
-          isReading ? 'Desativar leitura por foco' : 'Ativar leitura por foco'
-        }
+        ariaLabel={isReading ? 'Desativar leitura por foco' : 'Ativar leitura por foco'}
         disabled={!isSpeechSupported}
         isActive={isReading}
         onClick={toggleReading}
         title={
-          isSpeechSupported
-            ? 'Leitura por foco'
-            : 'Leitura em áudio indisponível neste navegador'
+          isSpeechSupported ? 'Leitura por foco' : 'Leitura em áudio indisponível neste navegador'
         }
       >
-        <span
-          aria-hidden="true"
-          className="material-symbols-outlined text-[18px]"
-        >
+        <span aria-hidden="true" className="material-symbols-outlined text-[18px]">
           record_voice_over
         </span>
       </ToolbarButton>
@@ -230,10 +221,7 @@ export function AccessibilityToolbar({
         onClick={toggleHighContrast}
         title="Alto contraste"
       >
-        <span
-          aria-hidden="true"
-          className="material-symbols-outlined text-[22px]"
-        >
+        <span aria-hidden="true" className="material-symbols-outlined text-[22px]">
           contrast
         </span>
       </ToolbarButton>
@@ -244,10 +232,7 @@ export function AccessibilityToolbar({
         data-vlibras-toolbar-slot
       />
 
-      <div
-        className={`flex ${isRow ? 'flex-row' : 'flex-col'}`}
-        data-accessibility-zoom-group
-      >
+      <div className={`flex ${isRow ? 'flex-row' : 'flex-col'}`} data-accessibility-zoom-group>
         <ToolbarButton
           ariaLabel="Aumentar zoom da interface"
           disabled={!canIncreaseZoom}

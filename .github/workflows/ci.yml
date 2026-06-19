@@ -1,4 +1,4 @@
-name: Pipeline de CI
+name: CI
 
 on:
   push:
@@ -13,87 +13,202 @@ env:
 
 permissions:
   contents: read
-  pull-requests: write
 
 jobs:
-  quality-checks:
-    name: Verificacoes de Qualidade
+  changes:
+    name: Detectar Mudancas
     runs-on: ubuntu-latest
-
+    outputs:
+      web: ${{ steps.filter.outputs.web }}
+      api: ${{ steps.filter.outputs.api }}
+      ai: ${{ steps.filter.outputs.ai }}
+      shared: ${{ steps.filter.outputs.shared }}
     steps:
-      - uses: actions/checkout@v6
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v6
+      - name: Filtrar caminhos
+        id: filter
+        uses: dorny/paths-filter@v3
+        with:
+          filters: |
+            shared:
+              - 'package.json'
+              - 'package-lock.json'
+              - 'tsconfig*.json'
+              - 'eslint.config.js'
+              - '.prettierrc.json'
+              - 'scripts/**'
+              - 'packages/**'
+              - '.github/workflows/**'
+              - 'docs/base_prompt.md'
+              - 'base_prompt.md'
+            web:
+              - 'apps/web/**'
+            api:
+              - 'apps/api/**'
+            ai:
+              - 'apps/ai/**'
+
+  quality-root:
+    name: Qualidade Global
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: 'npm'
+          cache: npm
 
       - name: Instalar dependencias
         run: npm ci
 
-      - name: Validacao do TypeScript
-        run: |
-          npm run type-check:quick
-          npm run type-check:full
-          npm run type-check:strict
-
-      - name: Validacao do ESLint
-        run: npm run lint:check
-
-      - name: Verificacao de formatacao com Prettier
+      - name: Verificacao de formatacao
         run: npm run format:check
 
-      - name: Deteccao de code smells
-        run: |
-          npx jscpd --min-lines 5 --min-tokens 50 --reporters console,json --output ./reports apps packages
+      - name: Audit de dependencias
+        run: npm run audit:check
 
-          if [ -f "./reports/jscpd-report.json" ]; then
-            node -e "
-              const fs = require('fs');
-              const report = JSON.parse(fs.readFileSync('./reports/jscpd-report.json', 'utf8'));
-              console.log('Duplicate code percentage:', report.statistics.total.percentage.toFixed(2) + '%');
+      - name: Deteccao de duplicacao
+        run: npm run duplicates:check
 
-              if (report.statistics.total.percentage > 10) {
-                console.log('ERROR: Duplicate code percentage exceeds threshold');
-                process.exit(1);
-              }
-            "
-          fi
+      - name: TypeScript rapido
+        run: npm run type-check:quick
 
-  build:
-    name: Build da Aplicacao
+      - name: TypeScript completo
+        run: npm run type-check:full
+
+      - name: TypeScript estrito
+        run: npm run type-check:strict
+
+      - name: Lint global
+        run: npm run lint:check
+
+      - name: Build global
+        run: npm run build
+
+  web:
+    name: Web
     runs-on: ubuntu-latest
-    needs: quality-checks
-
+    needs: [changes, quality-root]
+    if: needs.changes.outputs.shared == 'true' || needs.changes.outputs.web == 'true' || github.event_name == 'workflow_dispatch'
     steps:
-      - uses: actions/checkout@v6
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v6
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: 'npm'
+          cache: npm
 
       - name: Instalar dependencias
         run: npm ci
 
-      - name: Gerar build da aplicacao
-        run: npm run build
+      - name: Build do Web
+        run: npm run build -w @direito-ai/web
 
-  pipeline-status:
-    name: Status do Pipeline
+  backend-smoke:
+    name: Backend e IA
     runs-on: ubuntu-latest
-    needs: [quality-checks, build]
-    if: always()
-
+    needs: [changes, quality-root]
+    if: needs.changes.outputs.shared == 'true' || needs.changes.outputs.api == 'true' || needs.changes.outputs.ai == 'true' || github.event_name == 'workflow_dispatch'
     steps:
-      - name: Verificar resultados do pipeline
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Build do backend e da IA
         run: |
-          echo "Quality Checks: ${{ needs.quality-checks.result }}"
-          echo "Build: ${{ needs.build.result }}"
+          npm run build -w @direito-ai/ai
+          npm run build -w @direito-ai/api
 
-          if [[ "${{ needs.quality-checks.result }}" != "success" || "${{ needs.build.result }}" != "success" ]]; then
-            echo "Pipeline failed"
-            exit 1
-          fi
+      - name: Smoke tests da API e da IA
+        run: |
+          set -euo pipefail
 
-          echo "Pipeline completed successfully"
+          PORT=3901 npm run start -w @direito-ai/ai > /tmp/ai.log 2>&1 &
+          AI_PID=$!
+
+          AI_SERVICE_URL=http://127.0.0.1:3901 PORT=3900 npm run start -w @direito-ai/api > /tmp/api.log 2>&1 &
+          API_PID=$!
+
+          cleanup() {
+            kill "$API_PID" "$AI_PID" >/dev/null 2>&1 || true
+          }
+
+          trap cleanup EXIT
+
+          node --input-type=module <<'EOF'
+          const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+          async function waitFor(url, validate) {
+            const deadline = Date.now() + 60_000;
+            let lastError = null;
+
+            while (Date.now() < deadline) {
+              try {
+                const response = await fetch(url);
+                await validate(response);
+                return;
+              } catch (error) {
+                lastError = error;
+                await sleep(3000);
+              }
+            }
+
+            throw new Error(lastError?.message ?? `Nao foi possivel validar ${url}`);
+          }
+
+          await waitFor('http://127.0.0.1:3901/health', async (response) => {
+            if (!response.ok) {
+              throw new Error(`AI health retornou HTTP ${response.status}`);
+            }
+
+            const body = await response.json();
+            if (body.status !== 'ok') {
+              throw new Error(`AI health status inesperado: ${body.status}`);
+            }
+          });
+
+          await waitFor('http://127.0.0.1:3900/health', async (response) => {
+            if (!response.ok) {
+              throw new Error(`API health retornou HTTP ${response.status}`);
+            }
+
+            const body = await response.json();
+            if (body.status !== 'ok') {
+              throw new Error(`API health status inesperado: ${body.status}`);
+            }
+          });
+
+          const analyzeResponse = await fetch('http://127.0.0.1:3900/legal/analyze', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              message: 'Smoke test de integracao',
+            }),
+          });
+
+          if (!analyzeResponse.ok) {
+            throw new Error(`Integracao API -> IA retornou HTTP ${analyzeResponse.status}`);
+          }
+
+          const analyzeBody = await analyzeResponse.json();
+          if (analyzeBody.status !== 'ok') {
+            throw new Error(`Integracao API -> IA falhou com status ${analyzeBody.status}`);
+          }
+          EOF

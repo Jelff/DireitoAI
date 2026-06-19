@@ -19,5 +19,4 @@ export type AccessibilityContextValue = AccessibilityPreferences & {
   toggleUnderlineText: () => void;
 };
 
-export const AccessibilityContext =
-  createContext<AccessibilityContextValue | null>(null);
+export const AccessibilityContext = createContext<AccessibilityContextValue | null>(null);

@@ -11,7 +11,11 @@ export function RodapeInstitucional() {
 
       <nav className="grid w-full grid-cols-1 gap-3 text-action min-[420px]:grid-cols-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-3">
         {linksRodape.map((link) => (
-          <a className="inline-flex items-center gap-1 font-medium hover:underline" href={link.href} key={link.id}>
+          <a
+            className="inline-flex items-center gap-1 font-medium hover:underline"
+            href={link.href}
+            key={link.id}
+          >
             {link.rotulo}
             {link.externo ? <IconeSetaExterna className="h-4 w-4" /> : null}
           </a>

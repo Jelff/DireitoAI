@@ -17,10 +17,7 @@ export function TelaAtendimentoJuridico() {
     <div className="flex min-h-dvh overflow-x-hidden bg-white font-sans text-text-primary">
       <AssistenteAcessibilidade />
 
-      <BarraLateral
-        abertaMobile={menuMobileAberto}
-        aoFechar={() => setMenuMobileAberto(false)}
-      />
+      <BarraLateral abertaMobile={menuMobileAberto} aoFechar={() => setMenuMobileAberto(false)} />
 
       <div className="flex min-h-dvh min-w-0 flex-1 flex-col">
         <BarraSuperior aoAbrirMenu={() => setMenuMobileAberto(true)} />

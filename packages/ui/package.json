@@ -6,9 +6,9 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "lint:check": "eslint . --max-warnings=0",
-    "type-check": "tsc --noEmit -p tsconfig.json"
+    "build": "node ../../node_modules/typescript/lib/tsc.js -p tsconfig.json",
+    "lint:check": "node ../../node_modules/eslint/bin/eslint.js src --max-warnings=0",
+    "type-check": "node ../../node_modules/typescript/lib/tsc.js --noEmit -p tsconfig.json"
   },
   "dependencies": {
     "react": "^19.2.0"

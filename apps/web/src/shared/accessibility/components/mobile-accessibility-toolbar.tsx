@@ -4,9 +4,7 @@ type MobileAccessibilityToolbarProps = {
   className?: string;
 };
 
-export function MobileAccessibilityToolbar({
-  className = '',
-}: MobileAccessibilityToolbarProps) {
+export function MobileAccessibilityToolbar({ className = '' }: MobileAccessibilityToolbarProps) {
   return (
     <div
       className={`flex w-full items-center justify-center bg-[#F2F5F9] py-2 lg:hidden ${className}`}

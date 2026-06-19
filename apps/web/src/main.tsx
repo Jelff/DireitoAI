@@ -6,7 +6,7 @@ import { App } from './app';
 import { AccessibilityProvider } from './shared/accessibility';
 import './styles.css';
 
-function Root() {
+export function Root() {
   useEffect(() => {
     const root = document.documentElement;
 

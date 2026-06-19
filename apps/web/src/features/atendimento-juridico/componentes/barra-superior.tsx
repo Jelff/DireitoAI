@@ -23,16 +23,10 @@ export function BarraSuperior({ aoAbrirMenu }: BarraSuperiorProps) {
       </h1>
 
       <div className="flex shrink-0 items-center gap-1 sm:gap-3 md:gap-6">
-        <IconButton
-          ariaLabel="Ajuda"
-          className="h-10 w-10 text-text-secondary sm:h-11 sm:w-11"
-        >
+        <IconButton ariaLabel="Ajuda" className="h-10 w-10 text-text-secondary sm:h-11 sm:w-11">
           <IconeAjuda className="h-6 w-6 sm:h-7 sm:w-7" />
         </IconButton>
-        <IconButton
-          ariaLabel="Perfil"
-          className="h-10 w-10 text-text-secondary sm:h-11 sm:w-11"
-        >
+        <IconButton ariaLabel="Perfil" className="h-10 w-10 text-text-secondary sm:h-11 sm:w-11">
           <IconeUsuario className="h-6 w-6 sm:h-7 sm:w-7" />
         </IconButton>
       </div>

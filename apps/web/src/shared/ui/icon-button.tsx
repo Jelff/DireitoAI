@@ -7,12 +7,7 @@ type IconButtonProps = {
   onClick?: () => void;
 };
 
-export function IconButton({
-  ariaLabel,
-  children,
-  className = '',
-  onClick,
-}: IconButtonProps) {
+export function IconButton({ ariaLabel, children, className = '', onClick }: IconButtonProps) {
   return (
     <button
       aria-label={ariaLabel}
