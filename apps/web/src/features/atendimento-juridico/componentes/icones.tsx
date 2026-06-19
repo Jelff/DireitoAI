@@ -36,66 +36,25 @@ function IconeMaterial({ className = '', nome }: IconeMaterialProps) {
   );
 }
 
-export function IconeMais({ className }: IconeProps) {
-  return <IconeMaterial className={className} nome="add" />;
+function criarIconeMaterial(nome: string) {
+  return function IconeGerado({ className }: IconeProps) {
+    return <IconeMaterial className={className} nome={nome} />;
+  };
 }
 
-export function IconeMenu({ className }: IconeProps) {
-  return <IconeMaterial className={className} nome="menu" />;
-}
-
-export function IconeFechar({ className }: IconeProps) {
-  return <IconeMaterial className={className} nome="close" />;
-}
-
-export function IconeSetaExterna({ className }: IconeProps) {
-  return <IconeMaterial className={className} nome="open_in_new" />;
-}
-
-export function IconeBalanca({ className }: IconeProps) {
-  return <IconeMaterial className={className} nome="balance" />;
-}
-
-export function IconeMensagem({ className }: IconeProps) {
-  return <IconeMaterial className={className} nome="chat_bubble" />;
-}
-
-export function IconeEscudo({ className }: IconeProps) {
-  return <IconeMaterial className={className} nome="shield" />;
-}
-
-export function IconeAnexo({ className }: IconeProps) {
-  return <IconeMaterial className={className} nome="attach_file" />;
-}
-
-export function IconeLampada({ className }: IconeProps) {
-  return <IconeMaterial className={className} nome="emoji_objects" />;
-}
-
-export function IconeEnviar({ className }: IconeProps) {
-  return <IconeMaterial className={className} nome="send" />;
-}
-
-export function IconeAjuda({ className }: IconeProps) {
-  return <IconeMaterial className={className} nome="help" />;
-}
-
-export function IconeUsuario({ className }: IconeProps) {
-  return <IconeMaterial className={className} nome="account_circle" />;
-}
-
-export function IconeEstrela({ className }: IconeProps) {
-  return <IconeMaterial className={className} nome="star" />;
-}
-
-export function IconeInformacao({ className }: IconeProps) {
-  return <IconeMaterial className={className} nome="info" />;
-}
-
-export function IconeCoracao({ className }: IconeProps) {
-  return <IconeMaterial className={className} nome="favorite" />;
-}
-
-export function IconeMaoLibras({ className }: IconeProps) {
-  return <IconeMaterial className={className} nome="sign_language" />;
-}
+export const IconeMais = criarIconeMaterial('add');
+export const IconeMenu = criarIconeMaterial('menu');
+export const IconeFechar = criarIconeMaterial('close');
+export const IconeSetaExterna = criarIconeMaterial('open_in_new');
+export const IconeBalanca = criarIconeMaterial('balance');
+export const IconeMensagem = criarIconeMaterial('chat_bubble');
+export const IconeEscudo = criarIconeMaterial('shield');
+export const IconeAnexo = criarIconeMaterial('attach_file');
+export const IconeLampada = criarIconeMaterial('emoji_objects');
+export const IconeEnviar = criarIconeMaterial('send');
+export const IconeAjuda = criarIconeMaterial('help');
+export const IconeUsuario = criarIconeMaterial('account_circle');
+export const IconeEstrela = criarIconeMaterial('star');
+export const IconeInformacao = criarIconeMaterial('info');
+export const IconeCoracao = criarIconeMaterial('favorite');
+export const IconeMaoLibras = criarIconeMaterial('sign_language');

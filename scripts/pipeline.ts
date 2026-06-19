@@ -111,11 +111,11 @@ function executeStep(step: PipelineStep, index: number, total: number): StepResu
     });
 
     const duration = Number(((Date.now() - startTime) / 1000).toFixed(2));
-    console.log(chalk.green(`SUCESSO: ${step.name} concluida em ${duration}s`));
+    console.log(chalk.green(`✅ SUCESSO: ${step.name} concluida em ${duration}s`));
 
     return { success: true, duration };
   } catch (error) {
-    console.log(chalk.red(`FALHA: ${step.name} falhou!`));
+    console.log(chalk.red(`❌ FALHA: ${step.name} falhou!`));
 
     if (step.required) {
       console.log(chalk.red('   Esta etapa e obrigatoria. O pipeline foi interrompido.'));
@@ -205,7 +205,7 @@ function generatePipelineReport(
   console.log('--------');
 
   results.forEach(({ step, result }) => {
-    const status = result.success ? 'SUCESSO' : 'FALHA';
+    const status = result.success ? '✅ SUCESSO' : '❌ FALHA';
     const time = result.duration ? ` (${result.duration}s)` : '';
     const statusColor = result.success ? chalk.green : chalk.red;
     console.log(`${statusColor(status)}: ${step.name}${time}`);

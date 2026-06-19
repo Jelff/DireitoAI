@@ -20,7 +20,7 @@
     "format:check": "prettier . --check",
     "format:write": "prettier . --write",
     "audit:check": "npm audit --audit-level=high",
-    "duplicates:check": "jscpd --min-lines 5 --min-tokens 50 --reporters console,json --output ./reports apps packages",
+    "duplicates:check": "jscpd --min-lines 5 --min-tokens 50 --ignore \"**/dist/**,**/node_modules/**\" --reporters console,json --output ./reports apps packages",
     "pipeline": "node --experimental-strip-types scripts/pipeline.ts",
     "pipeline:quick": "node --experimental-strip-types scripts/pipeline.ts --quick",
     "pipeline:full": "node --experimental-strip-types scripts/pipeline.ts --full",
@@ -59,8 +59,6 @@
     "vite": "^8.0.16"
   },
   "overrides": {
-    "@nestjs/platform-express@11.1.27": {
-      "multer": "2.1.1"
-    }
+    "multer": "2.2.0"
   }
 }
